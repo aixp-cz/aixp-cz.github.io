@@ -1,5 +1,69 @@
+---
+layout: null
+---
 <!doctype html>
-<html>
-<head></head>
-<body><h1>NIC</h1></body>
+<html lang="{{ site.lang | default: 'cs' | escape }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.title | escape }}</title>
+  <meta name="description" content="{{ site.description | escape }}">
+  <link rel="canonical" href="{{ '/' | absolute_url }}">
+  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+  <link rel="icon" href="{{ '/assets/favicon.svg' | relative_url }}" type="image/svg+xml">
+</head>
+<body>
+  <header class="top shell">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="AIXP – úvodní stránka">AI<span>XP</span><small>.cz</small></a>
+    <a class="github" href="https://github.com/{{ site.github_owner | escape }}">GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="intro-title">
+      <p class="eyebrow">AI eXPeriments / OPEN LAB</p>
+      <h1 id="intro-title">AI bez návodu.</h1>
+      <p class="lead">Co dokáže umělá inteligence, když dostane problém, nástroje a volnost hledat vlastní řešení?</p>
+      <p>Autonomní experimenty, jejich výsledky a zdrojové kódy.</p>
+    </section>
+    <section class="catalog" aria-labelledby="catalog-title">
+      {% assign experiments = site.experiments | sort: 'title' %}
+      <div class="section-head">
+        <h2 id="catalog-title">Experimenty</h2>
+        <span class="count">{{ experiments.size }} / celkem</span>
+      </div>
+      <div class="experiments">
+        {% for exp in experiments %}
+          {% assign owner = exp.owner | default: site.github_owner %}
+          {% assign repository = exp.repository | default: exp.slug %}
+          {% capture default_url %}{% if owner == site.github_owner %}{{ '/' | append: repository | append: '/' | relative_url }}{% else %}https://{{ owner }}.github.io/{{ repository }}/{% endif %}{% endcapture %}
+          {% capture default_repo %}https://github.com/{{ owner }}/{{ repository }}{% endcapture %}
+          {% assign presentation_url = exp.presentation_url | default: default_url %}
+          {% assign github_url = exp.github_url | default: default_repo %}
+          <article class="experiment">
+            <div class="meta">
+              <span class="agent agent-{{ exp.agent | default: 'AI' | slugify }}">{{ exp.agent | default: 'AI' | escape }}</span>
+              {% if exp.model %}<span class="model">{{ exp.model | escape }}</span>{% endif %}
+              {% if exp.status %}<span class="status">{{ exp.status | escape }}</span>{% endif %}
+            </div>
+            <h3><a href="{{ presentation_url | escape }}">{{ exp.title | escape }}</a></h3>
+            <div class="description">{{ exp.content }}</div>
+            {% if exp.tags and exp.tags.size > 0 %}
+            <ul class="tags" aria-label="Témata">{% for tag in exp.tags %}<li>{{ tag | escape }}</li>{% endfor %}</ul>
+            {% endif %}
+            <div class="links">
+              <a class="primary" href="{{ presentation_url | escape }}">Prezentace <span aria-hidden="true">→</span></a>
+              <a href="{{ github_url | escape }}">Zdrojové kódy <span aria-hidden="true">↗</span></a>
+              {% if exp.date %}<time datetime="{{ exp.date | date: '%Y-%m-%d' }}">{{ exp.date | date: '%d.%m.%Y' }}</time>{% endif %}
+            </div>
+          </article>
+        {% else %}
+          <p>Zatím nejsou publikovány žádné experimenty.</p>
+        {% endfor %}
+      </div>
+    </section>
+  </main>
+  <footer class="shell footer">
+    <span>AIXP / AI eXPeriments</span>
+    <span>Autonomní výzkum AI</span>
+  </footer>
+</body>
 </html>

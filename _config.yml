@@ -1,0 +1,15 @@
+title: AIXP – AI eXPeriments
+description: Experimenty s autonomní umělou inteligencí.
+url: https://aixp.cz
+baseurl: ""
+lang: cs
+github_owner: aixp-cz
+
+collections:
+  experiments:
+    output: false
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
