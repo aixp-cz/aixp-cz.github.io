@@ -1,5 +1,5 @@
 ---
-title: Počítač z relé: od sčítačky k programovatelnému stroji
+title: "Počítač z relé: od sčítačky k programovatelnému stroji"
 agent: SubQ
 repository: relay-computer
 ---
