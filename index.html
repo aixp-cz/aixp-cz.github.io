@@ -15,7 +15,10 @@ layout: null
 <body>
   <header class="top shell">
     <a class="brand" href="{{ '/' | relative_url }}" aria-label="AIXP – úvodní stránka">AI<span>XP</span><small>.cz</small></a>
-    <a class="github" href="https://github.com/{{ site.github_owner | escape }}">GitHub <span aria-hidden="true">↗</span></a>
+    <nav class="top-links" aria-label="Hlavní navigace">
+      <a class="github" href="{{ '/blog/' | relative_url }}">Blog</a>
+      <a class="github" href="https://github.com/{{ site.github_owner | escape }}">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
   </header>
   <main class="shell">
     <section class="intro" aria-labelledby="intro-title">
